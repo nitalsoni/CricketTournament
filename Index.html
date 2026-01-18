@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avengers Cup S1</title>
+    <style>
+      :root {
+        --bg: #07131b;
+        --card: rgba(255, 255, 255, 0.06);
+        --card2: rgba(255, 255, 255, 0.08);
+        --text: rgba(255, 255, 255, 0.92);
+        .rule h3 {
+          font-size: 15px;
+        }
+        .rule p {
+          font-size: 14.5px;
+        }
+        --muted: rgba(255, 255, 255, 0.68);
+        --line: rgba(255, 255, 255, 0.14);
+        --accent: #41e38d;
+        --accent2: #46b8ff;
+        --warn: #ffcc66;
+        --danger: #ff6b6b;
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+        --radius: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(
+            1200px 600px at 10% 10%,
+            rgba(70, 184, 255, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 500px at 90% 20%,
+            rgba(65, 227, 141, 0.16),
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 500px at 50% 110%,
+            rgba(255, 204, 102, 0.12),
+            transparent 55%
+          ),
+          linear-gradient(180deg, #061017, #07131b 40%, #050c11);
+        overflow-x: hidden;
+      }
+
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 8px 44px;
+      }
+
+      @media (max-width: 600px) {
+        .wrap {
+          padding: 12px 2px 24px;
+        }
+        .hero {
+          padding: 14px 6px 10px;
+        }
+        .card-h,
+        .card-b {
+          padding: 10px 6px 10px;
+        }
+        .footer {
+          font-size: 10px;
+        }
+        .meta {
+          flex-direction: column;
+          gap: 6px;
+          align-items: flex-start;
+        }
+        .pill {
+          font-size: 11px;
+          padding: 6px 8px;
+        }
+        .togglebar {
+          gap: 6px;
+        }
+        .tabbtn {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+        .content {
+          margin-top: 10px;
+          gap: 6px;
+        }
+        .rules {
+          gap: 6px;
+        }
+        .rule {
+          grid-template-columns: 24px 1fr;
+          padding: 8px 6px;
+        }
+        .badge {
+          width: 20px;
+          height: 20px;
+          font-size: 10px;
+        }
+        .rule h3 {
+          font-size: 11px;
+        }
+        .rule p {
+          font-size: 11px;
+        }
+        aside.card.side {
+          margin-top: 10px;
+        }
+        .info {
+          padding: 8px 4px;
+        }
+        .info h3 {
+          font-size: 11px;
+        }
+        .info p {
+          font-size: 10.5px;
+        }
+        .match-meta {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+        .kpi {
+          font-size: 11px;
+          padding: 7px 6px;
+        }
+      }
+
+      /* Header */
+      .hero {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) + 6px);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.03)
+        );
+        box-shadow: var(--shadow);
+        padding: 22px 18px 16px;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: radial-gradient(
+            600px 220px at 20% 10%,
+            rgba(65, 227, 141, 0.18),
+            transparent 70%
+          ),
+          radial-gradient(
+            600px 220px at 80% 30%,
+            rgba(70, 184, 255, 0.2),
+            transparent 70%
+          );
+        pointer-events: none;
+      }
+
+      .hero-top {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+      }
+
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          rgba(65, 227, 141, 0.95),
+          rgba(70, 184, 255, 0.95)
+        );
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+      .logo svg {
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+      }
+
+      .titles h1 {
+        margin: 0;
+        font-size: clamp(20px, 2.3vw, 28px);
+        letter-spacing: 0.3px;
+      }
+      .titles p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .meta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--muted);
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px rgba(65, 227, 141, 0.15);
+      }
+
+      /* Toggle buttons */
+      .togglebar {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+      }
+      .tabbtn {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        transition: transform 0.08s ease, background 0.2s ease, border 0.2s ease;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        user-select: none;
+      }
+      .tabbtn:hover {
+        background: rgba(255, 255, 255, 0.09);
+      }
+      .tabbtn:active {
+        transform: translateY(1px);
+      }
+      .tabbtn[aria-selected="true"] {
+        background: linear-gradient(
+          135deg,
+          rgba(65, 227, 141, 0.22),
+          rgba(70, 184, 255, 0.18)
+        );
+        border-color: rgba(65, 227, 141, 0.55);
+        box-shadow: 0 0 0 4px rgba(65, 227, 141, 0.12);
+      }
+      .tabbtn svg {
+        opacity: 0.95;
+      }
+
+      /* Content layout */
+      .content {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 14px;
+      }
+
+      @media (max-width: 920px) {
+        .content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .card-h {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.03)
+        );
+      }
+
+      .card-h h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+      }
+
+      .card-h small {
+        color: var(--muted);
+      }
+
+      .card-b {
+        padding: 14px 16px 16px;
+      }
+
+      /* Rules */
+      .rules {
+        display: grid;
+        gap: 10px;
+      }
+
+      .rule {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 14px;
+        padding: 12px 12px;
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 10px;
+      }
+      .badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12px;
+        background: rgba(65, 227, 141, 0.14);
+        border: 1px solid rgba(65, 227, 141, 0.35);
+        color: rgba(255, 255, 255, 0.95);
+      }
+      .rule h3 {
+        margin: 0;
+        font-size: 13px;
+      }
+      .rule p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      /* Fixtures */
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .search {
+        flex: 1;
+        min-width: 220px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      input[type="search"],
+      select {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: rgba(0, 0, 0, 0.18);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        outline: none;
+      }
+      input[type="search"]::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      .fixtures {
+        display: grid;
+        gap: 10px;
+      }
+
+
+      /* Fixture sections (table layout) */
+      .fixture-section {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 14px;
+        padding: 12px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        padding: 8px 10px;
+        margin: 0 0 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.16);
+      }
+
+      .group-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+      @media (max-width: 900px) {
+        .group-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        .group-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .group-card {
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+      }
+      .group-h {
+        text-align: center;
+        font-weight: 900;
+        padding: 8px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(0, 0, 0, 0.14);
+      }
+      .group-card ul {
+        list-style: none;
+        padding: 10px 12px;
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        font-weight: 800;
+      }
+
+      .group-a { background: rgba(65, 227, 141, 0.16); }
+      .group-b { background: rgba(255, 204, 102, 0.16); }
+      .group-c { background: rgba(185, 140, 255, 0.16); }
+      .group-d { background: rgba(70, 184, 255, 0.16); }
+
+      .table-wrap {
+        width: 100%;
+        overflow: auto;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .fixture-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+        font-size: 13px;
+      }
+
+      .fixture-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.35);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 10px 10px;
+        text-align: center;
+      }
+
+      .fixture-table td {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 9px 10px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .fixture-table td:nth-child(3),
+      .fixture-table td:nth-child(4) {
+        text-align: left;
+        white-space: normal;
+        font-weight: 800;
+      }
+
+      .row-a { background: rgba(65, 227, 141, 0.18); }
+      .row-b { background: rgba(255, 204, 102, 0.2); }
+      .row-c { background: rgba(185, 140, 255, 0.2); }
+      .row-d { background: rgba(70, 184, 255, 0.2); }
+
+      .fixture-table tbody tr:hover {
+        outline: 2px solid rgba(255, 255, 255, 0.14);
+        outline-offset: -2px;
+        cursor: pointer;
+      }
+
+      .match {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .match-top {
+        padding: 12px 12px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .teams {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-weight: 800;
+      }
+      .vs {
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.7);
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(0, 0, 0, 0.1);
+      }
+      .team {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(0, 0, 0, 0.14);
+      }
+      .tcolor {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: var(--accent2);
+        box-shadow: 0 0 0 4px rgba(70, 184, 255, 0.12);
+      }
+      .team[data-seed="A"] .tcolor {
+        background: var(--accent2);
+        box-shadow: 0 0 0 4px rgba(70, 184, 255, 0.12);
+      }
+      .team[data-seed="B"] .tcolor {
+        background: var(--accent);
+        box-shadow: 0 0 0 4px rgba(65, 227, 141, 0.12);
+      }
+      .team[data-seed="C"] .tcolor {
+        background: var(--warn);
+        box-shadow: 0 0 0 4px rgba(255, 204, 102, 0.12);
+      }
+      .team[data-seed="D"] .tcolor {
+        background: var(--danger);
+        box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.12);
+      }
+
+      .status {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(0, 0, 0, 0.12);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .status.live {
+        border-color: rgba(255, 107, 107, 0.45);
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 107, 107, 0.1);
+      }
+      .status.upcoming {
+        border-color: rgba(70, 184, 255, 0.45);
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(70, 184, 255, 0.1);
+      }
+      .status.done {
+        border-color: rgba(65, 227, 141, 0.45);
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(65, 227, 141, 0.1);
+      }
+
+      .match-meta {
+        padding: 10px 12px 12px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      @media (max-width: 560px) {
+        .match-meta {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .kpi {
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        padding: 10px 10px;
+        color: var(--muted);
+        font-size: 12.5px;
+        background: rgba(0, 0, 0, 0.1);
+      }
+      .kpi b {
+        color: var(--text);
+        font-weight: 800;
+      }
+
+      /* Sidebar */
+      .side .card-b {
+        display: grid;
+        gap: 10px;
+      }
+      .info {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      .info h3 {
+        margin: 0 0 6px 0;
+        font-size: 13px;
+      }
+      .info p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      .footer {
+        margin-top: 18px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 12px;
+      }
+
+      /* Tab panels */
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-top">
+          <div class="brand">
+            <div class="logo" aria-hidden="true">
+              <img
+                src="https://file.aiquickdraw.com/imgcompressed/img/compressed_4c5518207990c2ffbdaedf46add8ec73.webp"
+                alt="KS Avengers Cricket Club Logo"
+                style="
+                  width: 46px;
+                  height: 46px;
+                  border-radius: 14px;
+                  object-fit: cover;
+                  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+                "
+              />
+            </div>
+            <div class="titles">
+              <h1 id="tournamentName">Avengers Cup - Season 1</h1>
+              <p id="subtitle">Rules • Fixtures</p>
+            </div>
+          </div>
+
+          <div class="meta">
+            <span class="pill">
+              <span class="dot"></span>
+              <span id="venue">
+                Venue:
+                <a
+                  href="https://share.google/JfcHwi3NHaMePibpN"
+                  target="_blank"
+                  rel="noopener"
+                  style="color: inherit; text-decoration: underline"
+                  >Sanskriti Ground</a
+                >
+              </span>
+            </span>
+            <span class="pill"
+              >📅 <span id="dates">Dates: 07-08 Feb</span></span
+            >
+            <span class="pill"
+              >🏏 <span id="format">Format: 6 overs</span></span
+            >
+          </div>
+        </div>
+
+        <div
+          class="togglebar"
+          role="tablist"
+          aria-label="Toggle Rules and Fixtures"
+        >
+          <button
+            class="tabbtn"
+            id="tabRules"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panelRules"
+          >
+            📜 Rules
+          </button>
+          <button
+            class="tabbtn"
+            id="tabFixtures"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelFixtures"
+          >
+            🗓️ Fixtures
+          </button>
+        </div>
+      </section>
+
+      <section class="content">
+        <!-- Main -->
+        <main class="card">
+          <!-- Rules panel -->
+          <div id="panelRules" role="tabpanel" aria-labelledby="tabRules">
+            <div class="card-h">
+              <h2>Match Rules</h2>
+            </div>
+            <div class="card-b">
+              <div class="rules" id="rulesList">
+                <div class="rule">
+                  <div class="badge">1</div>
+                  <div>
+                    <h3>General</h3>
+                    <p>
+                      Max <b>10 players</b> squad from the same society. Playing
+                      squad will be of <b>7 players</b>. Matches played on
+                      <br />
+                      <b>Half Turf</b> with a
+                      <b>Sixit Single Tennis ball</b>.<br />
+                      New ball will <b>not</b> be provided for each match;
+                      organizers provide the <b>same condition ball</b> to both
+                      teams. <b>Plastic/Fiber bats</b> are allowed.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">2</div>
+                  <div>
+                    <h3>Match format</h3>
+                    <p>
+                      Each match is <b>6 overs</b>. All bowlers will bowl
+                      <b>1 over each</b>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">3</div>
+                  <div>
+                    <h3>League Matches → qualification</h3>
+                    <p>
+                      Top 2 teams after 3 league matches will quality
+                      <b>Quarter-Finals</b> based on <b>points / NRR</b>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">4</div>
+                  <div>
+                    <h3>Pitch length</h3>
+                    <p>
+                      Pitch length is <b>18 yards</b> and remains the same
+                      throughout the match (Normal/Magic over). All dimensions
+                      are approximate.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">5</div>
+                  <div>
+                    <h3>Field placement</h3>
+                    <p>
+                      <b>Maximum 3 fielders</b> on the boundary. A line will be
+                      drawn behind the bowler’s stump —
+                      <b>2 fielders must be in front</b> of that line.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">6</div>
+                  <div>
+                    <h3>Bowling style & no-ball rules</h3>
+                    <p>
+                      Free-style bowling with speed control rules. Bowler must
+                      deliver while standing within the <b>box</b>.
+                      <b>No ball</b> if: box line is cut/crossed in
+                      delivery/follow-through; speed exceeds
+                      <b>76 KMPH</b> (speed gun); <br />
+                      <b>slinga action not allowed</b> <br />
+                      No ball will be given if ball not pitched beyond the
+                      marked line from batsman’s crease.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">7</div>
+                  <div>
+                    <h3>Magic over</h3>
+                    <p>
+                      Magic over can be taken between overs
+                      <b>1 and 4</b> (chosen by batting team). Runs scored in
+                      magic over are <b>doubled</b>. For every wicket,
+                      <b>5 runs deducted</b>. Magic over ends immediately if the
+                      target is achieved (match ends even if balls are left).
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">8</div>
+                  <div>
+                    <h3>Special rules</h3>
+                    <p>
+                      Except Byes and Leg Byes,
+                      <b>Mankad</b> and all international rules are applicable.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">9</div>
+                  <div>
+                    <h3>Scoring rules (net play)</h3>
+                    <p>
+                      Top net/side net catch = <b>NOT OUT</b>. <br />
+                      Side net behind bowling crease (no boundary net) =
+                      <b>2 runs</b>. <br />
+                      Side net then boundary net = <b>FOUR</b>. <br />
+                      Top net then boundary net = <b>SIX</b>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">10</div>
+                  <div>
+                    <h3>Tie</h3>
+                    <p>
+                      Tie →
+                      <b>League matches</b> - Points shared /
+                      <b>Knockout Matches</b> - Superover <br />
+                      <b>1 super over</b> (international rules). <br /><br />
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule">
+                  <div class="badge">11</div>
+                  <div>
+                    <h3>Other rules & discipline</h3>
+                    <p>
+                      Runner only if injured and with opposition approval;
+                      runner-requiring batsman cannot open. If a player is late,
+                      match starts with available players; late player can enter
+                      after <b>one full over</b>. Organizers may start next
+                      match early if previous ends early; captains must be
+                      present <b>30 minutes</b> before. Only captain and umpire
+                      communicate for objections; umpire decision final;
+                      committee decides penalties. Captains must register team
+                      on <b>CricHeros</b>. If ball is stopped by foreign objects
+                      that can’t be removed: batsmen must run; no boundary
+                      awarded.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fixtures panel -->
+          <div
+            id="panelFixtures"
+            role="tabpanel"
+            aria-labelledby="tabFixtures"
+            hidden
+          >
+            <div class="card-h">
+              <h2>Fixtures</h2>
+              <small>Search and filter matches</small>
+            </div>
+            
+              <div class="toolbar">
+                <div class="search">
+                  <input
+                    id="searchBox"
+                    type="search"
+                    placeholder="Search team / match (e.g., SRR, Match 10, QF1)…"
+                    aria-label="Search fixtures"
+                  />
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                  <select id="dayFilter" aria-label="Filter by day" style="min-width: 210px">
+                    <option value="all">All sections</option>
+                    <option value="Groups">Groups</option>
+                    <option value="Saturday">Saturday 7th Feb</option>
+                    <option value="Sunday">Sunday 8th Feb</option>
+                    <option value="Knockouts">Knockouts 8th Feb</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fixtures" id="fixturesList">
+                <!-- Groups -->
+                <section class="fixture-section" data-day="Groups" data-search="groups group a group b group c group d">
+                  <div class="section-title">Avengers BOX Cricket Tournament Season 1</div>
+                  <div class="group-grid">
+                    <div class="group-card group-a">
+                      <div class="group-h">Group A</div>
+                      <ul>
+                        <li>SRR Warriors</li>
+                        <li>Casa Super Strikers</li>
+                        <li>KS DIR</li>
+                        <li>KS Avengers</li>
+                      </ul>
+                    </div>
+                    <div class="group-card group-b">
+                      <div class="group-h">Group B</div>
+                      <ul>
+                        <li>Capriccio United</li>
+                        <li>Capital Towers chi Power</li>
+                        <li>RG Knight Riders</li>
+                        <li>Tiara Titans</li>
+                      </ul>
+                    </div>
+                    <div class="group-card group-c">
+                      <div class="group-h">Group C</div>
+                      <ul>
+                        <li>CT Super Kings</li>
+                        <li>7 PD Mavericks</li>
+                        <li>Royal Challengers Bhuvi</li>
+                        <li>WA Warriors</li>
+                      </ul>
+                    </div>
+                    <div class="group-card group-d">
+                      <div class="group-h">Group D</div>
+                      <ul>
+                        <li>Kohinoor Warriors</li>
+                        <li>Achievers</li>
+                        <li>7 Wonders</li>
+                        <li>Red Stars</li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Saturday -->
+                <section class="fixture-section" data-day="Saturday" data-search="saturday 7th feb match 1 match 2 match 3 match 4 match 5 match 6 match 7 match 8 match 9 match 10 match 11 match 12 match 13 match 14 match 15 match 16 match 17">
+                  <div class="section-title">Saturday 7th Feb</div>
+                  <div class="table-wrap">
+                    <table class="fixture-table" aria-label="Saturday 7th Feb fixtures">
+                      <thead>
+                        <tr>
+                          <th style="width: 26%">Time</th>
+                          <th style="width: 14%">Matches</th>
+                          <th>Team 1</th>
+                          <th>Team 2</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="row-a" data-search="match 1 10 am 10:40 srr warriors casa super strikers"><td>10 AM to 10:40 AM</td><td>Match 1</td><td>SRR Warriors</td><td>Casa Super Strikers</td></tr>
+                        <tr class="row-a" data-search="match 2 10:40 am 11:20 casa super strikers ks dir"><td>10:40 AM to 11:20 AM</td><td>Match 2</td><td>Casa Super Strikers</td><td>KS DIR</td></tr>
+                        <tr class="row-a" data-search="match 3 11:20 am 12 noon srr warriors ks avengers"><td>11:20 AM to 12 Noon</td><td>Match 3</td><td>SRR Warriors</td><td>KS Avengers</td></tr>
+                        <tr class="row-a" data-search="match 4 12 noon 12:40 srr warriors ks dir"><td>12 Noon to 12:40 PM</td><td>Match 4</td><td>SRR Warriors</td><td>KS DIR</td></tr>
+                        <tr class="row-a" data-search="match 5 12:40 pm 13:20 casa super strikers ks avengers"><td>12:40 PM to 13:20 PM</td><td>Match 5</td><td>Casa Super Strikers</td><td>KS Avengers</td></tr>
+                        <tr class="row-a" data-search="match 6 13:20 pm 2 pm ks avengers ks dir"><td>13:20 PM to 2 PM</td><td>Match 6</td><td>KS Avengers</td><td>KS DIR</td></tr>
+                        <tr class="row-c" data-search="match 7 2 pm 2:40 pm wa warriors ct super kings"><td>2 PM to 2:40 PM</td><td>Match 7</td><td>WA Warriors</td><td>CT Super Kings</td></tr>
+                        <tr class="row-c" data-search="match 8 2:40 pm 3:20 pm royal challengers bhuvi ct super kings"><td>2:40 PM to 3:20 PM</td><td>Match 8</td><td>Royal Challengers Bhuvi</td><td>CT Super Kings</td></tr>
+                        <tr class="row-b" data-search="match 9 3:20 pm 4 pm capriccio united tiara titans"><td>3:20 PM to 4 PM</td><td>Match 9</td><td>Capriccio United</td><td>Tiara Titans</td></tr>
+                        <tr class="row-b" data-search="match 10 4 pm 4:40 pm capital towers chi power tiara titans"><td>4 PM to 4:40 PM</td><td>Match 10</td><td>Capital Towers chi Power</td><td>Tiara Titans</td></tr>
+                        <tr class="row-b" data-search="match 11 4:40 pm 5:20 pm capriccio united capital towers chi power"><td>4:40 PM to 5:20 PM</td><td>Match 11</td><td>Capriccio United</td><td>Capital Towers chi Power</td></tr>
+                        <tr class="row-b" data-search="match 12 5:20 pm 6 pm rg knight riders tiara titans"><td>5:20 PM to 6 PM</td><td>Match 12</td><td>RG Knight Riders</td><td>Tiara Titans</td></tr>
+                        <tr class="row-b" data-search="match 13 6 pm 6:40 pm rg knight riders capriccio united"><td>6 PM to 6:40 PM</td><td>Match 13</td><td>RG Knight Riders</td><td>Capriccio United</td></tr>
+                        <tr class="row-c" data-search="match 14 6:40 pm 7 pm 7 pd mavericks ct super kings"><td>6:40 PM to 7 PM</td><td>Match 14</td><td>7 PD Mavericks</td><td>CT Super Kings</td></tr>
+                        <tr class="row-b" data-search="match 15 7 pm 7:40 pm capital towers chi power rg knight riders"><td>7 PM to 7:40 PM</td><td>Match 15</td><td>Capital Towers chi Power</td><td>RG Knight Riders</td></tr>
+                        <tr class="row-c" data-search="match 16 7:40 pm 8 pm wa warriors royal challengers bhuvi"><td>7:40 PM to 8 PM</td><td>Match 16</td><td>WA Warriors</td><td>Royal Challengers Bhuvi</td></tr>
+                        <tr class="row-c" data-search="match 17 8 pm 8:40 pm wa warriors 7 pd mavericks"><td>8 PM to 8:40 PM</td><td>Match 17</td><td>WA Warriors</td><td>7 PD Mavericks</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <!-- Sunday -->
+                <section class="fixture-section" data-day="Sunday" data-search="sunday 8th feb match 18 match 19 match 20 match 21 match 22 match 23 match 24">
+                  <div class="section-title">Sunday 8th Feb</div>
+                  <div class="table-wrap">
+                    <table class="fixture-table" aria-label="Sunday 8th Feb fixtures">
+                      <thead>
+                        <tr>
+                          <th style="width: 26%">Time</th>
+                          <th style="width: 14%">Matches</th>
+                          <th>Team 1</th>
+                          <th>Team 2</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="row-c" data-search="match 18 10 am 10:40 am 7 pd mavericks royal challengers bhuvi"><td>10 AM to 10:40 AM</td><td>Match 18</td><td>7 PD Mavericks</td><td>Royal Challengers Bhuvi</td></tr>
+                        <tr class="row-d" data-search="match 19 10:40 am 11:20 am kohinoor warriors achievers"><td>10:40 AM to 11:20 AM</td><td>Match 19</td><td>Kohinoor Warriors</td><td>Achievers</td></tr>
+                        <tr class="row-d" data-search="match 20 11:20 am 12 noon 7 wonders red star"><td>11:20 AM to 12 Noon</td><td>Match 20</td><td>7 Wonders</td><td>Red Star</td></tr>
+                        <tr class="row-d" data-search="match 21 12 noon 12:40 pm achievers red star"><td>12 Noon to 12:40 PM</td><td>Match 21</td><td>Achievers</td><td>Red Star</td></tr>
+                        <tr class="row-d" data-search="match 22 12:40 pm 13:20 pm kohinoor warriors 7 wonders"><td>12:40 PM to 13:20 PM</td><td>Match 22</td><td>Kohinoor Warriors</td><td>7 Wonders</td></tr>
+                        <tr class="row-d" data-search="match 23 13:20 pm 2 pm achievers 7 wonders"><td>13:20 PM to 2 PM</td><td>Match 23</td><td>Achievers</td><td>7 Wonders</td></tr>
+                        <tr class="row-d" data-search="match 24 2 pm 2:40 pm kohinoor warriors red star"><td>2 PM to 2:40 PM</td><td>Match 24</td><td>Kohinoor Warriors</td><td>Red Star</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <!-- Knockouts -->
+                <section class="fixture-section" data-day="Knockouts" data-search="knockouts 8th feb match 25 qf1 match 26 qf2 match 27 qf3 match 28 qf4 match 29 sf1 match 30 sf2 match 31 finals buffer">
+                  <div class="section-title">Knockouts 8th Feb</div>
+                  <div class="table-wrap">
+                    <table class="fixture-table" aria-label="Knockouts 8th Feb fixtures">
+                      <thead>
+                        <tr>
+                          <th style="width: 26%">Time</th>
+                          <th style="width: 18%">Matches</th>
+                          <th>Team 1</th>
+                          <th>Team 2</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-search="match 25 qf1 4 pm 4:40 pm a1 c2"><td>4 PM to 4:40 PM</td><td>Match 25: QF1</td><td>A1</td><td>C2</td></tr>
+                        <tr data-search="match 26 qf2 4:40 pm 5 pm a2 c1"><td>4:40 PM to 5 PM</td><td>Match 26: QF2</td><td>A2</td><td>C1</td></tr>
+                        <tr data-search="match 27 qf3 5 pm 5:40 pm b1 d2"><td>5 PM to 5:40 PM</td><td>Match 27: QF3</td><td>B1</td><td>D2</td></tr>
+                        <tr data-search="match 28 qf4 5:40 pm 6:20 pm d2 b1"><td>5:40 PM to 6:20 PM</td><td>Match 28: QF4</td><td>D2</td><td>B1</td></tr>
+                        <tr data-search="match 29 sf1 6:20 pm 7 pm qf1 qf3"><td>6:20 PM to 7 PM</td><td>Match 29: SF1</td><td>QF1</td><td>QF3</td></tr>
+                        <tr data-search="match 30 sf2 7 pm 7:40 pm qf2 qf4"><td>7 PM to 7:40 PM</td><td>Match 30: SF2</td><td>QF2</td><td>QF4</td></tr>
+                        <tr data-search="match 31 finals 7:40 pm 8 pm winner of sf1 winner of sf2"><td>7:40 PM to 8 PM</td><td>Match 31: Finals</td><td>Winner of SF1</td><td>Winner of SF2</td></tr>
+                        <tr data-search="buffer 8 pm 8:40 pm"><td>8 PM to 8:40 PM</td><td>Buffer</td><td></td><td></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="card side">
+          <div class="card-h">
+            <h2>Quick Info</h2>
+          </div>
+          <div class="card-b">
+            <div class="info">
+              <h3>Ball & pitch</h3>
+              <p>
+                Use the same ball type throughout the tournament. Pitch
+                conditions apply; play safe and respect the surface.
+              </p>
+            </div>
+
+            <div class="info">
+              <h3>Reporting time</h3>
+              <p>
+                Teams must report <b>20 minutes</b> before match time with the
+                playing 7 and substitutes list.
+              </p>
+            </div>
+
+            <div class="info">
+              <h3>Contact</h3>
+              <p>
+                Organizer: <b>Aman Ratre</b><br />
+                <span style="font-size: 15px; vertical-align: middle">📞</span>
+                <a
+                  href="tel:+918720000019"
+                  style="color: inherit; text-decoration: underline"
+                  ><b>+91-87200-00019</b></a
+                >
+              </p>
+              <p>
+                Organizer: <b>Sumedh Moroney</b><br />
+                <span style="font-size: 15px; vertical-align: middle">📞</span>
+                <a
+                  href="tel:+919970960711"
+                  style="color: inherit; text-decoration: underline"
+                  ><b>+91-99709-60711</b></a
+                >
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="footer">Eat - Sleep - Cricket - Repeat ⚡</div>
+    </div>
+
+    <script>
+      // Tabs
+      const tabRules = document.getElementById("tabRules");
+      const tabFixtures = document.getElementById("tabFixtures");
+      const panelRules = document.getElementById("panelRules");
+      const panelFixtures = document.getElementById("panelFixtures");
+
+      function setTab(active) {
+        const rulesActive = active === "rules";
+
+        tabRules.setAttribute("aria-selected", String(rulesActive));
+        tabFixtures.setAttribute("aria-selected", String(!rulesActive));
+
+        panelRules.hidden = !rulesActive;
+        panelFixtures.hidden = rulesActive;
+
+        // focus management (optional)
+        (rulesActive ? tabRules : tabFixtures).focus({ preventScroll: true });
+      }
+
+      tabRules.addEventListener("click", () => setTab("rules"));
+      tabFixtures.addEventListener("click", () => setTab("fixtures"));
+
+      // Fixtures search/filter (table/sections)
+      const searchBox = document.getElementById("searchBox");
+      const dayFilter = document.getElementById("dayFilter");
+      const sections = Array.from(document.querySelectorAll(".fixture-section"));
+
+      function applyFilters() {
+        const q = (searchBox?.value || "").trim().toLowerCase();
+        const day = dayFilter?.value || "all";
+
+        sections.forEach((section) => {
+          const sectionDay = section.getAttribute("data-day") || "";
+          const sectionHaystack = (section.getAttribute("data-search") || "").toLowerCase();
+
+          // Day filter = show/hide whole section
+          const matchesDay = day === "all" || sectionDay === day;
+
+          // Search filter = search inside rows (or section text)
+          let matchesQuery = !q || sectionHaystack.includes(q);
+
+          const rows = Array.from(section.querySelectorAll("tbody tr"));
+          if (rows.length) {
+            let anyRowVisible = false;
+            rows.forEach((row) => {
+              const rowHaystack = (row.getAttribute("data-search") || row.textContent || "").toLowerCase();
+              const showRow = !q || rowHaystack.includes(q);
+              row.style.display = showRow ? "" : "none";
+              if (showRow) anyRowVisible = true;
+            });
+            // If section contains a table, consider query match based on row visibility
+            matchesQuery = !q || anyRowVisible;
+          }
+
+          const showSection = matchesDay && matchesQuery;
+          section.style.display = showSection ? "" : "none";
+        });
+      }
+
+      [searchBox, dayFilter].forEach((el) => {
+        if (!el) return;
+        el.addEventListener("input", applyFilters);
+        el.addEventListener("change", applyFilters);
+      });
+
+      // Click a row to copy a quick match line
+      const fixturesList = document.getElementById("fixturesList");
+      if (fixturesList) {
+        fixturesList.addEventListener("click", async (e) => {
+          const tr = e.target?.closest?.("tbody tr");
+          if (!tr) return;
+
+          const tds = tr.querySelectorAll("td");
+          if (tds.length < 2) return;
+
+          const time = (tds[0]?.textContent || "").trim();
+          const match = (tds[1]?.textContent || "").trim();
+          const team1 = (tds[2]?.textContent || "").trim();
+          const team2 = (tds[3]?.textContent || "").trim();
+
+          const line = team1 && team2 ? `${match} • ${team1} vs ${team2} • ${time}` : `${match} • ${time}`;
+
+          try {
+            await navigator.clipboard.writeText(line);
+            // tiny feedback
+            const old = tr.getAttribute('data-copied');
+            tr.setAttribute('data-copied','1');
+            setTimeout(() => tr.removeAttribute('data-copied'), 700);
+          } catch {
+            // ignore clipboard failures
+          }
+
+          alert(line);
+        });
+      }
+
+      // Default load
+      applyFilters();
+    </script>
+  </body>
+</html>
